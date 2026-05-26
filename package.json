@@ -1,6 +1,6 @@
 {
   "name": "acme-loadtest",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "k6 load test scenarios for the Acme Workflow platform",
   "private": true,
   "type": "module",
