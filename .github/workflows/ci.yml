@@ -1,0 +1,21 @@
+name: loadtest-smoke
+on:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * *"  # 06:00 UTC nightly
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install k6
+        run: |
+          sudo gpg -k
+          sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update && sudo apt-get install -y k6
+      - name: Run smoke
+        run: k6 run scenarios/smoke.js
+        env:
+          BASE_URL: https://api-staging.acmeworkflow.example
+          API_KEY: ${{ secrets.LOADTEST_API_KEY }}

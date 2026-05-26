@@ -1,0 +1,16 @@
+{
+  "name": "acme-loadtest",
+  "version": "0.4.1",
+  "description": "k6 load test scenarios for the Acme Workflow platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "k6 run scenarios/smoke.js",
+    "baseline": "k6 run scenarios/api-gateway-baseline.js",
+    "burst": "k6 run scenarios/workflows-engine-burst.js",
+    "lint": "eslint scenarios/"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}
