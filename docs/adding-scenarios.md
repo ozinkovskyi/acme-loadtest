@@ -45,3 +45,7 @@ Every HTTP call must have a `tags: { name: "..." }` so metrics can be split per 
 - Don't run scenarios against prod from a laptop. If you need prod data, use staging (cloned daily).
 - Don't put credentials in the scenario file. Use `__ENV` only.
 - Don't disable thresholds to make a flaky scenario pass. Either fix the threshold or fix the system.
+
+## Adaptive sleep helper (planned)
+
+Multiple scenarios reimplement the "short sleep while pending, longer sleep once running" pattern. Extract this into `lib/poll.js` so all scenarios use the same backoff. Tracked in OPS-2087.
